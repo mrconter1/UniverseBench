@@ -26,7 +26,7 @@ this benchmark, from visible matter and a small set of universal constants.
 * Where datasets are large (rotation curves, clusters, dwarf galaxies, lensing
   ellipticals, supernovae), part is **hidden** and only used for final scoring.
   You see the public part. Small tables are fully visible.
-* A test your model makes no prediction for scores 0 ("—").
+* A test your model makes no prediction for scores 0 (shown as "n/a").
 * Each test shows a **noise ceiling**: what the true laws of nature would
   score given its error bars (about 95, with a wider range for small tests).
   A test counts as passed when you reach what a perfect theory gets 95% of

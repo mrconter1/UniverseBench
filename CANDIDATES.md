@@ -1,5 +1,7 @@
 # Candidate theories to test
 
+*Working notes, not results: the odds below are subjective guesses.*
+
 Written 12 Oct 2026 after the first solver run. Percentages are **gut
 feelings** (Claude's), not results. They answer "what is actually going on?"
 and add up to 100 across the main list (updated the evening of 12 Oct, see below).
@@ -39,7 +41,7 @@ D within #7, E and F within #5).
 | F | Inertia is fixed | Inertia set by Unruh vs horizon temperature | Exists; **same Bullet Cluster failure** | 0.5% | Closed by C |
 | G | Three space dimensions at all scales | Extra dimensions, braneworld or mirror sectors | Established, mostly constrained | 1.5% | Partly |
 | H | The universe is smooth on average | Backreaction or local void (dark energy, Hubble tension) | Established, contested | 3% (dark-energy side) | Partly |
-| I | Galaxies' clocks are cosmic time | SIDM relaxation sets a0 through halo age; a0 rises with redshift | **Tested: fails** (clock lowers a0; cSIDM predicts 1.1–1.2× at z=1), see analysis/RESULTS.md | — | Done |
+| I | Galaxies' clocks are cosmic time | SIDM relaxation sets a0 through halo age; a0 rises with redshift | **Tested: fails** (clock lowers a0; cSIDM predicts 1.1–1.2× at z=1), see analysis/RESULTS.md | n/a | Done |
 | J | The cosmic horizon doesn't act locally | Transition radius = √(r_Schwarzschild × R_Hubble) | Partly in Verlinde-type work | 1% | Yes |
 | K | Mass is positive | Negative-mass fluid (Farnes 2018) | Tested and widely criticized | <0.5% | Partly |
 | L | Spacetime is smooth | Topological defects as dark matter | Established, constrained | <0.5% | Hard |
@@ -52,7 +54,7 @@ The radical ones need a full CMB calculation, which the benchmark lacks: it
 uses compressed summaries that assume near-standard physics. Closing that gap
 would let them be judged fairly.
 
-## Second set (user, 12 Oct 2026)
+## Second set (author, 12 Oct 2026)
 
 | # | Idea | Status |
 |---|---|---|
@@ -60,7 +62,7 @@ would let them be judged fairly.
 | 7 | Fermionic (keV) dark matter with dense quantum cores replacing central black holes (Argüelles, Ruffini et al.) | **tested: excluded** except 345–383 keV at the edge of collapse (GRAVITY flares need the mass inside 8 r_g; 56 keV gives 1.5e-7 of it); no photon sphere for any mass |
 | 8 | Heavier electron at recombination (Hubble tension) | **tested**: H0 → 70.6 with the CMB intact, but summed χ² worse than ΛCDM (+14); the apparent preference came from equal test weighting |
 | 9 | Cosmologically coupled black holes as dark energy | **tested: disfavoured** (phantom history, Δχ² ≈ +16 at equal constants, mostly supernovae; GW bounds k < 2; 46% of baryons consumed) |
-| 10 | One rolling field drives dark energy and DM self-interaction (user's own) | **tested**: a0 responds weakly (d ln a0/d ln σ ≈ 0.2–0.3); not a sharp test in this model |
+| 10 | One rolling field drives dark energy and DM self-interaction (author's own) | **tested**: a0 responds weakly (d ln a0/d ln σ ≈ 0.2–0.3); not a sharp test in this model |
 
 ## Evening update (12 Oct 2026)
 

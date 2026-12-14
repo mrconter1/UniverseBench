@@ -113,7 +113,7 @@ for r in rows:
 # rank by weakest test, then number of tests passed, then median
 rows.sort(key=lambda r: (-r["LOWEST"], -r["PASSED"], -r["MEDIAN"]))
 
-fmt = lambda v: "—" if v is None else f"{v:.0f}"
+fmt = lambda v: "n/a" if v is None else f"{v:.0f}"
 mark = lambda t: t.LABEL + (" ◆" if t.GUARD_RAIL else "") + (" §" if t.SIMPLIFIED else "") + \
     (" ‡" if not t.HIDDEN_SPLIT and t.USED_IN_FIT else "")
 cfmt = lambda c: f"{c['expected']:.0f}" + (f" ({c['p5']:.0f}–{c['p95']:.0f})" if c["p5"] != c["p95"] else "")
@@ -150,7 +150,7 @@ note = ("Scores: % of data points predicted within 2 sigma. 'Perfect theory' is 
         "only as good as its worst failure), then substantive tests passed, then median. "
         "◆ = guard rail: a gate every viable theory must pass, counted in the lowest "
         "score but not the median. § = simplified test (" + "; ".join(simplified) + "). "
-        "'—' = no prediction (counts as 0). ‡ = too few numbers to hide: fitted and "
+        "'n/a' = no prediction (counts as 0). ‡ = too few numbers to hide: fitted and "
         "scored in-sample. "
         + (f"Averaged over {len(salts)} random public/hidden splits." if len(salts) > 1 else ""))
 oq_note = ("Open questions: tests whose data are disputed or contradict each other, so "
