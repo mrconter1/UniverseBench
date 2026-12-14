@@ -8,11 +8,17 @@ with **one set of constants for everything** and hidden data where datasets
 are large. It is built for AI agents: propose a theory, implement its
 predictions, and see where it holds and where it breaks.
 
+The idea is that real data can play the role a proof checker plays in
+mathematics: a theory either predicts the measurements or it does not, and a
+theory is ranked by its worst failure, not its best fit.
+
+## The tests
+
 **40 tests: 29 scored, 11 open questions** (plus one fit aid).
 
 | Stage | Scored tests | Open questions (reported, not scored) |
 |---|---|---|
-| 1 Galaxies and clusters | 01 rotation curves (predict), 02 rotation curves (extrapolate), 03 cluster masses, 04 Milky Way, 05 dwarf galaxies, 07 lensing around galaxies, 08 lensing ellipticals, 09 Bullet Cluster | 06 wide binary stars, 10 galaxies lacking dark matter |
+| 1 Galaxies and clusters | 01 rotation curves (predict), 01b rotation curves (whole-galaxy offsets), 02 rotation curves (extrapolate), 03 cluster masses, 04 Milky Way, 05 dwarf galaxies, 07 lensing around galaxies, 08 lensing ellipticals, 09 Bullet Cluster | 06 wide binary stars, 10 galaxies lacking dark matter |
 | 2 Precision gravity | 11 solar system, 12 binary pulsars, 13 gravitational waves, 14 laboratory gravity, 26 black holes, 27 clocks, 37 healthy action | |
 | 3 Cosmology | 15 microwave background, 16 nucleosynthesis, 17 BAO (DESI DR2), 18 supernovae (Pantheon+), 21 cluster counts, 28 inflation, 29 neutrinos, 30 curvature and topology, 31 growth rate, 34 standard sirens | 16b lithium, 19 Hubble tension, 20 S8, 22 Lyman-alpha, 23 JWST early galaxies, 29b neutrino-mass squeeze, 32 cosmic dipole, 33 dark flow, 35 early supermassive black holes |
 | 4 Particle searches | 24 direct detection, 25 indirect detection, 36 cosmic antimatter | |
@@ -23,6 +29,35 @@ transcribed); machine-readable data (DESI, SDSS, Pantheon+) were copied
 unchanged from the collaborations' public repositories. Each file in `data/`
 cites its source. Details per test: ROADMAP.md and the docstrings in
 `ubench/tests/`.
+
+## Status and results
+
+Baselines, averaged over five public/hidden splits (LEADERBOARD.md, generated
+12 Oct 2026, before test 01b was added, so it covers 28 scored tests):
+
+| Baseline | Lowest score | Substantive tests passed (of 14) | Median |
+|---|---|---|---|
+| ΛCDM (cold dark matter) | 37 | 9 | 93 |
+| MOND, a0 as published | 0 | 3 | 26 |
+| MOND, a0 fitted to all tests | 0 | 2 | 33 |
+| Standard gravity, visible matter only | 0 | 1 | 0 |
+| Pure Newtonian gravity, visible matter only | 0 | 0 | 0 |
+
+No baseline passes every test. ΛCDM is weakest on rotation-curve
+extrapolation; MOND fails the galaxy clusters and the Bullet Cluster.
+
+Three candidate theories have been scored so far (12 Oct 2026), all written by
+Claude sessions working with the author, none by outside teams:
+
+The three submissions and their hidden-split results are tabled under
+[Status and results](#status-and-results).
+
+The best of them, the collapsing self-interacting dark matter model, scored
+lowest 56 with 10 of 14 substantive tests passed on a pre-registered hidden
+split, against 40 and 9 for ΛCDM on the same split. It has 17 fitted constants
+and its author had seen all the data, so treat it as a pilot, not a claim. The
+[project timeline](#project-timeline) has the full story, including the
+benchmark bugs the pilot runs exposed.
 
 ## Scoring
 
@@ -54,6 +89,25 @@ cites its source. Details per test: ROADMAP.md and the docstrings in
 matter only**, and **pure Newtonian gravity** (no relativity). Current results:
 LEADERBOARD.md.
 
+## How to run
+
+Python with numpy and scipy; `classy` is the CLASS Boltzmann code, needed for
+the microwave background test (15); numba is optional and speeds up some
+models.
+
+```bash
+pip install numpy scipy classy sympy numba
+python score.py                            # baselines on the public demo split
+export BENCH_SALT='your-private-secret'    # decides the hidden half
+python make_agent_bundle.py                # writes agent_bundle/ (public data only): give it to an agent
+# ...agent writes my_model.py, scoring itself on a practice split...
+python score.py agent_bundle/my_model.py   # final score on hidden data
+python score.py --splits 5 --write         # five-split scorecard, rewrites LEADERBOARD.md
+```
+
+A full five-split scorecard takes about 15 minutes on two CPU cores.
+AGENT_TASK.md is the brief an agent gets, including the model interface.
+
 ## Layout
 
 ```
@@ -74,16 +128,6 @@ data/<test>/            data with source notes
 submissions/            agent submissions, re-scores, solver run
 CANDIDATES.md           candidate theories still to test, with gut-feeling odds
 ```
-
-## Workflow
-
-    pip install numpy scipy classy sympy numba     # classy = CLASS Boltzmann code (test 15); numba optional, speeds up some models
-    export BENCH_SALT='your-private-secret'    # decides the hidden half
-    python make_agent_bundle.py                # give agent_bundle/ to an agent
-    # ...agent writes my_model.py, scoring itself on a practice split...
-    python score.py agent_bundle/my_model.py   # final score on hidden data
-
-A full five-split scorecard takes about 15 minutes on two CPU cores.
 
 ## Known simplifications
 
@@ -155,7 +199,7 @@ including ones outside established ideas, with gut-feeling odds and which can
 be tested cheaply: CANDIDATES.md.
 
 **12 Oct, evening: course check and a second solver model.** Ideas 6–10 from
-the user were tested (fermionic cores excluded by GRAVITY's flares, coupled
+the author were tested (fermionic cores excluded by GRAVITY's flares, coupled
 black holes and a heavier early electron disfavoured once cosmology is
 fitted as one summed likelihood, 2188c70). Inverse design showed that no dark
 matter with one equation of state can produce the galaxy relation. A course
@@ -169,11 +213,8 @@ offset per galaxy with its own error budget (5533d61); there the feedback
 halos fall behind (83 vs cSIDM 87, ΛCDM 89, MOND 94) and the Milky Way drops
 to 5.
 
-| Submission | Idea | Hidden-split result | Folder |
-|---|---|---|---|
-| Pilot agent | Two-phase superfluid dark matter | lowest 33 on a fresh split (rank 2) | submissions/superfluid_dm |
-| Claude (solver) | Collapsing self-interacting dark matter | lowest 56, rank 1 (pre-registered split) | submissions/solver_claude |
-| Claude (solver 2) | Cold dark matter + DC14 galaxy-formation halos | tied cSIDM on galaxies, Milky Way 53; after test 01b: Milky Way 5 | submissions/solver_galform |
+The three submissions and their hidden-split results are tabled under
+[Status and results](#status-and-results).
 
 ## Data credits
 
